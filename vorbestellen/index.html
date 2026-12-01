@@ -6,9 +6,9 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  // MESSTEST bis 2026-10-15: Banner aus, Einwilligung per Default erteilt.
-  // Zum Zurueckstellen nur die naechste Zeile auf false setzen (in allen 4 Seiten).
-  window.MV_BANNER_OFF = true;
+  // Banner aktiv: ohne Einwilligung bleibt alles auf "denied". (Messtest bis 2026-10-15 beendet;
+  // zum Abschalten diese Zeile auf true setzen, auf allen Seiten.)
+  window.MV_BANNER_OFF = false;
   var mvConsent = null;
   try { mvConsent = localStorage.getItem("mv-consent"); } catch (e) {}
   // Ein ausdruecklicher Widerspruch ("denied") gilt auch im Messtest weiter.
