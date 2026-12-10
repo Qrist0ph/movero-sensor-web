@@ -296,6 +296,17 @@
   .c h3 { margin:0 0 8px; font-size:19.5px; }
   .c p { margin:0; color:var(--muted); font-size:16.5px; }
 
+  /* founder note */
+  .founder { display:grid; grid-template-columns:180px 1fr; gap:40px; align-items:start; max-width:52em; margin:0 auto; }
+  .founder .who { text-align:center; }
+  .founder .who img { display:block; width:160px; height:160px; border-radius:50%; margin:0 auto 14px;
+                      box-shadow:0 18px 40px -22px rgba(90,60,30,.45); }
+  .founder .who b { display:block; font-size:17px; }
+  .founder .who span { color:var(--muted); font-size:15px; }
+  .founder .txt p { margin:0 0 16px; }
+  .founder .txt p:last-child { margin-bottom:0; }
+  @media (max-width:720px) { .founder { grid-template-columns:1fr; gap:24px; } }
+
   /* quote */
   .quote { max-width:46em; margin:0 auto; text-align:center; }
   .quote blockquote { margin:0; font-size:clamp(1.3rem,2.6vw,1.65rem); line-height:1.45; font-weight:500; }
@@ -828,6 +839,34 @@
         <a class="btn" href="https://app.movero-sensor.de">Web-App öffnen</a>
       </div>
       <p class="disc">movero-sensor ersetzt keinen Notruf und kein medizinisches Gerät.</p>
+    </div>
+  </div>
+</section>
+<section class="sec alt" id="idee">
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow">Ein paar Zeilen vom Erfinder</span>
+      <h2>Aus der eigenen Erfahrung zur Idee, zum Projekt, zum Produkt</h2>
+    </div>
+    <div class="founder">
+      <div class="who">
+        <picture>
+          <source srcset="/erfinder.webp" type="image/webp" />
+          <img src="/erfinder.jpg" loading="lazy" width="320" height="320" alt="Christoph Außem, Erfinder und Entwickler von movero-sensor" />
+        </picture>
+        <b>Christoph Außem</b>
+        <span>Erfinder und Entwickler</span>
+      </div>
+      <div class="txt">
+        <p>Vor einigen Jahren hatten wir in der Familie ein Thema: Wir wussten nie genau, ob bei unserer Oma allein
+           zu Hause noch alles in Ordnung ist. Daraus entstand die Idee zu movero.</p>
+        <p>Zwar hatten wir auch einen normalen Hausnotruf im Einsatz. Der beruht aber auf einem Alarm, der aktiv
+           ausgelöst werden muss. Wir haben stattdessen etwas gesucht, das den täglichen Anruf aus Ungewissheit
+           ersetzen kann.</p>
+        <p>Die Lösung war zunächst ein Bewegungsmelder in Home Assistant. Diese Idee wurde immer weiterentwickelt,
+           bis schließlich der movero-sensor entstand. Er erlaubt es Angehörigen, immer im Bilde zu sein, ob zu
+           Hause noch alles seinen gewohnten Gang geht.</p>
+      </div>
     </div>
   </div>
 </section>
