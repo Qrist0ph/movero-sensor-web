@@ -362,6 +362,70 @@
   .faq-more { text-align:center; color:var(--muted); margin:32px 0 0; font-size:16.5px; }
   .faq-more a { color:var(--accent-d); text-decoration:underline; }
 
+  /* Pflegedienst-Monitor-Mockup, dem Live-Dashboard (app.movero-sensor.de) nachgebaut; gleiches CSS wie /ferienhaus/ */
+  .desk { margin:48px 0 0; }
+  .monitor { max-width:1100px; margin:0 auto; }
+  .screen { background:#0f1419; border:10px solid #222; border-radius:16px; color:#e7edf3; font-size:12.5px; line-height:1.4; overflow:hidden; }
+  .chrome { display:flex; align-items:center; gap:6px; padding:8px 14px; background:#1b2430; }
+  .chrome i { width:9px; height:9px; border-radius:50%; background:#3d4b5c; flex:none; }
+  .chrome span { margin-left:10px; padding:2px 12px; border-radius:999px; background:#0f1419; color:#8aa0b2; font-size:12px; }
+  .dbh { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; padding:14px 20px; border-bottom:1px solid #243040; }
+  .dbh b { font-size:17px; }
+  .dbh span { color:#8aa0b2; }
+  .dbh em { margin-left:auto; font-style:normal; color:#8aa0b2; font-size:12px; }
+  .dbf { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 20px 0; }
+  .seg { display:inline-flex; border:1px solid #243040; border-radius:8px; overflow:hidden; }
+  .seg span { padding:4px 11px; color:#8aa0b2; }
+  .seg span + span { border-left:1px solid #243040; }
+  .seg .on { background:#243040; color:#e7edf3; font-weight:600; }
+  .dbf .find { border:1px solid #243040; border-radius:8px; padding:4px 11px; min-width:150px; color:#8aa0b2; background:#1b2430; }
+  .dbf .n { margin-left:auto; color:#8aa0b2; font-size:12px; }
+  .dbg { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:12px 20px 20px; }
+  .tile { background:#1b2430; border:1px solid #243040; border-radius:11px; padding:11px 12px; min-width:0; }
+  .tile .top { display:flex; align-items:center; gap:6px; }
+  .tile .thumb { width:34px; height:34px; border-radius:7px; object-fit:cover; flex:none; }
+  .tile .name { font-weight:600; font-size:13.5px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pill { margin-left:auto; flex:none; padding:1px 7px; border-radius:999px; font-size:10px; font-weight:600; letter-spacing:.3px; }
+  .pill.ok { background:rgba(52,211,153,.15); color:#34d399; }
+  .pill.al { background:rgba(248,113,113,.15); color:#f87171; }
+  .pill.offline { background:rgba(100,116,139,.18); color:#8aa0b2; }
+  .since { display:flex; align-items:baseline; gap:6px; margin:5px 0 7px; }
+  .since span { color:#8aa0b2; font-size:10.5px; }
+  .since b { color:#34d399; font-weight:600; }
+  .kp { display:grid; grid-template-columns:1fr 1fr; gap:5px 8px; margin-bottom:7px; }
+  .kp span { display:block; color:#8aa0b2; font-size:10.5px; }
+  .kp b { font-weight:600; white-space:nowrap; }
+  .kp b.stale { color:#f87171; }
+  .sig { display:inline-flex; align-items:flex-end; gap:1px; height:10px; margin-right:3px; }
+  .sig i { width:2.5px; background:#3a4a5c; border-radius:1px; }
+  .sig i:nth-child(1){height:3px} .sig i:nth-child(2){height:5px} .sig i:nth-child(3){height:8px} .sig i:nth-child(4){height:10px}
+  .sig.s4 i, .sig.s3 i:nth-child(-n+3) { background:#34d399; }
+  .sig.s2 i:nth-child(-n+2) { background:#d8a138; }
+  .mode { color:#8aa0b2; font-size:11.5px; margin-bottom:7px; }
+  .mode b { color:#e7edf3; font-weight:600; }
+  .spark { display:flex; align-items:flex-end; gap:1px; height:38px; background:#10171f; border-radius:6px; padding:5px; }
+  .spark u { flex:1; min-height:2px; background:#38bdf8; border-radius:1px 1px 0 0; opacity:.85; text-decoration:none; }
+  .spark u.z { background:#243040; opacity:.6; }
+  .spark u.h { background:#f87171; opacity:1; }
+  .stand { width:120px; height:34px; margin:0 auto; background:#d0d0d0; clip-path:polygon(18% 0,82% 0,100% 100%,0 100%); }
+  .foot { width:230px; height:9px; margin:0 auto; background:#bdbdbd; border-radius:6px 6px 2px 2px; }
+  .desk figcaption { text-align:center; margin-top:16px; }
+  .desk figcaption b { display:block; font-size:17px; }
+  .desk figcaption span { color:var(--muted); font-size:15px; }
+  .since b.al { color:#f87171; }
+  @media (max-width:960px){ .dbg { grid-template-columns:repeat(3,1fr); } .dbf .find, .dbf .sort { display:none; } }
+  @media (max-width:640px){
+    .screen { border-width:6px; border-radius:12px; }
+    .dbh { padding:10px 12px; } .dbh span, .dbh em { display:none; }
+    .dbf { padding:10px 12px 0; }
+    .dbg { grid-template-columns:1fr 1fr; gap:8px; padding:10px 12px 12px; }
+    .tile { padding:9px; }
+    .tile .thumb { width:26px; height:26px; border-radius:6px; }
+    .tile .name { font-size:12.5px; line-height:1.2; white-space:normal; }
+    .kp { grid-template-columns:1fr; }
+    .stand, .foot { display:none; }
+  }
+
   /* Pflegedienste + KI-Assistent (MCP) */
   .ai { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; margin-top:64px; }
   .ai > * { min-width:0; }
@@ -755,6 +819,34 @@
       <div class="c"><div class="ic">📶</div><h3>Ohne WLAN beim Klienten</h3>
         <p>Der Mobilfunk ist eingebaut. Sensor an die Wand, Stecker in die Steckdose, fertig.</p></div>
     </div>
+
+    <figure class="desk">
+      <div class="monitor" role="img" aria-label="Beispielansicht des Live-Dashboards auf einem Monitor: acht Klientinnen und Klienten in einem Konto, jeweils mit Name, kleinem Vorschaubild, Zeit seit der letzten Aktivität, Empfang und Bewegungsverlauf der letzten Stunde. Bei Herrn Becker meldet der Inaktivitäts-Alarm elf Stunden ohne Bewegung, die übrigen sieben zeigen OK.">
+        <div class="screen">
+          <div class="chrome"><i></i><i></i><i></i><span>app.movero-sensor.de</span></div>
+          <div class="dbh"><b>movero-sensor</b><span>Hallo Pflegedienst-Team</span><em>live</em></div>
+          <div class="dbf">
+            <div class="seg"><span class="on">Alle</span><span>Nur online</span><span>Nur offline</span></div>
+            <div class="find">Nach Namen suchen…</div>
+            <div class="seg sort"><span class="on">Feste Reihenfolge</span><span>Zuletzt Bewegung</span></div>
+            <span class="n">8 Sensoren</span>
+          </div>
+          <div class="dbg">
+            <div class="tile"><div class="top"><img class="thumb" src="/pflege-thumbs/wohnzimmer.jpg" width="96" height="96" loading="lazy" alt="" /><span class="name">Herr Müller</span><span class="pill ok">OK</span></div><div class="since"><span>seit letzter Aktivität</span><b>6 min</b></div><div class="kp"><div><span>Empfang</span><b><i class="sig s3"><i></i><i></i><i></i><i></i></i>gut</b></div><div><span>Bewegung heute</span><b>2 h 14 min</b></div><div><span>Bewegung 24 h</span><b>4 h 31 min</b></div><div><span>Letzte Meldung</span><b>vor 4 min</b></div></div><div class="mode">Modus: <b>passiv &gt;600min</b></div><div class="spark"><u class="z"></u><u class="z"></u><u style="height:40%"></u><u style="height:30%"></u><u style="height:70%"></u><u style="height:70%"></u><u style="height:70%"></u><u style="height:30%"></u><u style="height:30%"></u><u style="height:70%"></u><u style="height:70%"></u><u style="height:40%"></u><u class="z"></u><u style="height:30%"></u><u style="height:60%"></u><u style="height:40%"></u><u style="height:40%"></u><u style="height:40%"></u><u style="height:70%"></u><u style="height:80%"></u><u style="height:70%"></u><u style="height:40%"></u><u style="height:70%"></u><u class="z"></u><u style="height:70%"></u><u style="height:80%"></u><u style="height:50%"></u><u style="height:60%"></u><u style="height:40%"></u><u class="z"></u></div></div>
+            <div class="tile"><div class="top"><img class="thumb" src="/pflege-thumbs/kueche.jpg" width="96" height="96" loading="lazy" alt="" /><span class="name">Frau Schmitz</span><span class="pill ok">OK</span></div><div class="since"><span>seit letzter Aktivität</span><b>18 min</b></div><div class="kp"><div><span>Empfang</span><b><i class="sig s4"><i></i><i></i><i></i><i></i></i>sehr gut</b></div><div><span>Bewegung heute</span><b>1 h 47 min</b></div><div><span>Bewegung 24 h</span><b>3 h 52 min</b></div><div><span>Letzte Meldung</span><b>vor 9 min</b></div></div><div class="mode">Modus: <b>passiv &gt;480min</b></div><div class="spark"><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:70%"></u><u style="height:60%"></u><u class="z"></u><u class="z"></u><u style="height:30%"></u><u style="height:60%"></u><u style="height:50%"></u><u style="height:60%"></u><u class="z"></u><u class="z"></u><u style="height:70%"></u><u class="z"></u><u class="z"></u><u style="height:80%"></u><u style="height:60%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:80%"></u><u style="height:70%"></u><u class="z"></u><u class="z"></u><u style="height:60%"></u><u class="z"></u></div></div>
+            <div class="tile"><div class="top"><img class="thumb" src="/pflege-thumbs/flur.jpg" width="96" height="96" loading="lazy" alt="" /><span class="name">Herr Becker</span><span class="pill al">ALARM</span></div><div class="since"><span>seit letzter Aktivität</span><b class="al">11 Std.</b></div><div class="kp"><div><span>Empfang</span><b><i class="sig s2"><i></i><i></i><i></i><i></i></i>ausreichend</b></div><div><span>Bewegung heute</span><b>0 s</b></div><div><span>Bewegung 24 h</span><b>1 h 5 min</b></div><div><span>Letzte Meldung</span><b>vor 12 min</b></div></div><div class="mode">Modus: <b>passiv &gt;600min</b></div><div class="spark"><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u></div></div>
+            <div class="tile"><div class="top"><img class="thumb" src="/pflege-thumbs/sofa.jpg" width="96" height="96" loading="lazy" alt="" /><span class="name">Frau Weber</span><span class="pill ok">OK</span></div><div class="since"><span>seit letzter Aktivität</span><b>41 min</b></div><div class="kp"><div><span>Empfang</span><b><i class="sig s3"><i></i><i></i><i></i><i></i></i>gut</b></div><div><span>Bewegung heute</span><b>58 min</b></div><div><span>Bewegung 24 h</span><b>3 h 10 min</b></div><div><span>Letzte Meldung</span><b>vor 2 min</b></div></div><div class="mode">Modus: <b>passiv &gt;720min</b></div><div class="spark"><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:50%"></u><u style="height:40%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:60%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:40%"></u><u style="height:80%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:60%"></u><u class="z"></u></div></div>
+            <div class="tile"><div class="top"><img class="thumb" src="/pflege-thumbs/essecke.jpg" width="96" height="96" loading="lazy" alt="" /><span class="name">Frau Hoffmann</span><span class="pill ok">OK</span></div><div class="since"><span>seit letzter Aktivität</span><b>3 min</b></div><div class="kp"><div><span>Empfang</span><b><i class="sig s4"><i></i><i></i><i></i><i></i></i>sehr gut</b></div><div><span>Bewegung heute</span><b>2 h 36 min</b></div><div><span>Bewegung 24 h</span><b>5 h 2 min</b></div><div><span>Letzte Meldung</span><b>vor 3 min</b></div></div><div class="mode">Modus: <b>passiv &gt;600min</b></div><div class="spark"><u class="z"></u><u class="z"></u><u style="height:50%"></u><u class="z"></u><u class="z"></u><u style="height:70%"></u><u class="z"></u><u class="z"></u><u style="height:80%"></u><u class="z"></u><u style="height:60%"></u><u style="height:60%"></u><u class="z"></u><u style="height:30%"></u><u class="z"></u><u style="height:30%"></u><u style="height:30%"></u><u style="height:70%"></u><u style="height:30%"></u><u class="z"></u><u style="height:30%"></u><u class="z"></u><u style="height:40%"></u><u class="z"></u><u class="z"></u><u style="height:60%"></u><u style="height:60%"></u><u class="z"></u><u style="height:60%"></u><u style="height:40%"></u></div></div>
+            <div class="tile"><div class="top"><img class="thumb" src="/pflege-thumbs/sessel.jpg" width="96" height="96" loading="lazy" alt="" /><span class="name">Herr Schneider</span><span class="pill ok">OK</span></div><div class="since"><span>seit letzter Aktivität</span><b>1 Std.</b></div><div class="kp"><div><span>Empfang</span><b><i class="sig s3"><i></i><i></i><i></i><i></i></i>gut</b></div><div><span>Bewegung heute</span><b>1 h 9 min</b></div><div><span>Bewegung 24 h</span><b>2 h 48 min</b></div><div><span>Letzte Meldung</span><b>vor 14 min</b></div></div><div class="mode">Modus: <b>passiv &gt;720min</b></div><div class="spark"><u class="z"></u><u class="z"></u><u style="height:50%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:70%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:50%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:40%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u></div></div>
+            <div class="tile"><div class="top"><img class="thumb" src="/pflege-thumbs/schlafzimmer.jpg" width="96" height="96" loading="lazy" alt="" /><span class="name">Frau Krüger</span><span class="pill ok">OK</span></div><div class="since"><span>seit letzter Aktivität</span><b>27 min</b></div><div class="kp"><div><span>Empfang</span><b><i class="sig s2"><i></i><i></i><i></i><i></i></i>ausreichend</b></div><div><span>Bewegung heute</span><b>1 h 31 min</b></div><div><span>Bewegung 24 h</span><b>3 h 27 min</b></div><div><span>Letzte Meldung</span><b>vor 7 min</b></div></div><div class="mode">Modus: <b>passiv &gt;600min</b></div><div class="spark"><u class="z"></u><u class="z"></u><u style="height:30%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:70%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:40%"></u><u style="height:60%"></u><u style="height:40%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:80%"></u><u style="height:80%"></u><u style="height:80%"></u><u style="height:60%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:80%"></u><u style="height:80%"></u><u style="height:60%"></u><u class="z"></u><u style="height:40%"></u></div></div>
+            <div class="tile"><div class="top"><img class="thumb" src="/pflege-thumbs/wintergarten.jpg" width="96" height="96" loading="lazy" alt="" /><span class="name">Herr Wagner</span><span class="pill ok">OK</span></div><div class="since"><span>seit letzter Aktivität</span><b>12 min</b></div><div class="kp"><div><span>Empfang</span><b><i class="sig s3"><i></i><i></i><i></i><i></i></i>gut</b></div><div><span>Bewegung heute</span><b>1 h 58 min</b></div><div><span>Bewegung 24 h</span><b>4 h 6 min</b></div><div><span>Letzte Meldung</span><b>vor 5 min</b></div></div><div class="mode">Modus: <b>passiv &gt;480min</b></div><div class="spark"><u class="z"></u><u class="z"></u><u style="height:40%"></u><u style="height:70%"></u><u class="z"></u><u class="z"></u><u style="height:70%"></u><u class="z"></u><u class="z"></u><u style="height:70%"></u><u class="z"></u><u style="height:80%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u style="height:50%"></u><u style="height:70%"></u><u style="height:70%"></u><u style="height:70%"></u><u style="height:40%"></u><u style="height:80%"></u><u style="height:60%"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u><u class="z"></u></div></div>
+          </div>
+        </div>
+        <div class="stand"></div>
+        <div class="foot"></div>
+      </div>
+      <figcaption><b>Alle Sensoren auf einem Bildschirm</b><span>Beispielansicht des Live-Dashboards im Browser, Namen erfunden.</span></figcaption>
+    </figure>
 
     <div class="ai">
       <div>
