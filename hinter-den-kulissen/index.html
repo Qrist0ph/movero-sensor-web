@@ -141,7 +141,8 @@
 
 <h2>Jeden Tag dieselbe Frage</h2>
 <p>Einen normalen Hausnotruf hatten wir. Der hilft aber nur, wenn jemand den Knopf drückt. Was uns fehlte, war etwas anderes: ein Zeichen, dass zu Hause alles seinen gewohnten Gang geht, ohne dass wir jeden Tag aus Ungewissheit anrufen.</p>
-<p>Der erste Versuch war ein einfacher Bewegungsmelder in Home Assistant, einer Software für die Haussteuerung. Daraus wuchs nach und nach ein eigenes Gerät. Vier Dinge musste es können:</p>
+<p>Die allererste Variante bestand aus fertigen Teilen: ein kleiner Zigbee-Bewegungsmelder und ein Raspberry Pi, also ein Minicomputer, der bei Oma in der Wohnung stand. Darauf lief Home Assistant, eine Software für die Haussteuerung. Einen eigenen Internetanschluss gab es dort nicht. Der Raspberry Pi hing deshalb im WLAN der Nachbarn, und das kam in der Wohnung nur sehr schwach an.</p>
+<p>Daraus wuchs nach und nach ein eigenes Gerät. Vier Dinge musste es können:</p>
 <ol>
 <li>Es zeigt uns jeden Tag, dass die gewohnte Bewegung stattfindet.</li>
 <li>Es funktioniert ohne WLAN und ohne Internetanschluss in der Wohnung.</li>
@@ -150,8 +151,10 @@
 </ol>
 <p>Vor allem der zweite Punkt hat alles Weitere bestimmt. Wer den Sensor in der Wohnung hat, soll nichts einstellen müssen. Kein Passwort, kein Koppeln, kein Zusatzgerät. Deshalb hat movero-sensor ein eigenes Mobilfunkmodem mit SIM-Karte: einstecken, fertig.</p>
 
-<h2>Die erste eigene Platine</h2>
-<p>Im März 2023 entstand der erste Entwurf einer eigenen Platine. Ich kann einen Schaltplan skizzieren und Bauteile auf einem Steckbrett verdrahten. Eine Platine so zu entwerfen, dass sie in ein kleines Sensorgehäuse passt, ist ein eigener Beruf. Das hat eine Fachkraft übernommen, die ich online gefunden habe.</p>
+<h2>Vom Steckbrett zur eigenen Platine</h2>
+<p>Ob ein Prozessor und ein Mobilfunkmodem zusammenspielen, probiert man zuerst auf einem Steckbrett aus. Dort werden die Teile nur mit Kabeln verbunden, nichts ist gelötet.</p>
+<figure class="klein"><img src="/hinter-den-kulissen/prototyp-steckbrett.jpg" loading="lazy" width="599" height="1153" alt="Prototyp auf einem Steckbrett: grünes Modul mit Mobilfunkmodem, darunter eine schwarze Prozessorplatine, verbunden mit bunten Kabeln" /><figcaption>Ein früher Prototyp: oben in Grün das Mobilfunkmodem, unten in Schwarz der Prozessor.</figcaption></figure>
+<p>Im März 2023 entstand der erste Entwurf einer eigenen Platine. Einen Schaltplan skizzieren und Bauteile verdrahten kann ich selbst. Eine Platine so zu entwerfen, dass sie in ein kleines Sensorgehäuse passt, ist ein eigener Beruf. Das hat eine Fachkraft übernommen, die ich online gefunden habe.</p>
 <figure><img src="/hinter-den-kulissen/platine-2023.jpg" loading="lazy" width="1608" height="492" alt="Computerbild des ersten Platinenentwurfs in mehreren Ansichten, in Blau und in Gelb" /><figcaption>Der erste Entwurf aus dem März 2023.</figcaption></figure>
 <p>Auf Anhieb gepasst hat es nicht. Es brauchte mehrere Runden. Dann blieb das Projekt über ein Jahr liegen.</p>
 <p>Anfang 2026 ging es mit einer überarbeiteten Platine weiter, und diesmal schnell. KI-Werkzeuge, vor allem Claude, haben mir bei der Programmierung sehr geholfen. Im Juni standen der Server und die erste Fassung der Android-App, und das Projekt bekam seinen Namen: movero.</p>
