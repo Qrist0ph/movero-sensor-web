@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<!-- Google tag: GA4 movero-sensor.de + Google-Ads-Conversion. Consent Mode v2: ohne Einwilligung keine Cookies. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Banner aktiv: ohne Einwilligung bleibt alles auf "denied". (Messtest bis 2026-10-15 beendet;
+  // zum Abschalten diese Zeile auf true setzen, auf allen Seiten.)
+  window.MV_BANNER_OFF = false;
+  var mvConsent = null;
+  try { mvConsent = localStorage.getItem("mv-consent"); } catch (e) {}
+  // Ein ausdruecklicher Widerspruch ("denied") gilt auch im Messtest weiter.
+  var mvState = mvConsent === "denied" ? "denied"
+              : (window.MV_BANNER_OFF || mvConsent === "granted") ? "granted" : "denied";
+  gtag("consent", "default", { ad_storage: mvState, ad_user_data: mvState, ad_personalization: mvState, analytics_storage: mvState });
+  gtag("js", new Date());
+  gtag("config", "G-FT42Y9N7FM");     // GA4-Property movero-sensor.de (Konto yaico)
+  gtag("config", "AW-17421259519");   // Google Ads yaico AI – Conversion "movero Vorbestellung" (/danke)
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FT42Y9N7FM"></script>
+<script defer src="/meta-pixel.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#fbf8f3" />
+<title>Wie movero entstand: Von Omas Wohnung zum Sensor</title>
+<meta name="description" content="Christoph Außem erzählt, wie movero-sensor entstand: von der Sorge um die Oma über die erste eigene Platine bis zu Fehlern, die lange niemand sah. Mit Video." />
+<link rel="canonical" href="https://movero-sensor.de/hinter-den-kulissen/" />
+<meta property="og:title" content="Wie movero entstand: Von Omas Wohnung zum Sensor" />
+<meta property="og:description" content="Christoph Außem erzählt, wie movero-sensor entstand: von der Sorge um die Oma über die erste eigene Platine bis zu Fehlern, die lange niemand sah. Mit Video." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://movero-sensor.de/hinter-den-kulissen/" />
+<meta property="og:site_name" content="movero-sensor" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:image" content="https://movero-sensor.de/hinter-den-kulissen/platine-2023.jpg" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Hinter den Kulissen: Wie aus der Sorge um Oma ein Sensor wurde",
+   "description": "Christoph Außem erzählt, wie movero-sensor entstand: von der Sorge um die Oma über die erste eigene Platine bis zu Fehlern, die lange niemand sah. Mit Video.",
+   "datePublished": "2026-12-17",
+   "dateModified": "2026-12-17",
+   "inLanguage": "de-DE",
+   "mainEntityOfPage": "https://movero-sensor.de/hinter-den-kulissen/",
+   "image": "https://movero-sensor.de/hinter-den-kulissen/platine-2023.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "Christoph Außem",
+    "url": "https://qrist0ph.eu/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "yaico GmbH",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://movero-sensor.de/icon-512.png"
+    }
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "movero-sensor: Idee und Aufbau in zwei Minuten",
+   "description": "Christoph Außem zeigt, warum movero-sensor entstand und was im Gerät steckt.",
+   "thumbnailUrl": "https://movero-sensor.de/hinter-den-kulissen/video.jpg",
+   "uploadDate": "2026-11-24T00:49:18-08:00",
+   "duration": "PT2M10S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/vCllg7duKUY"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Startseite",
+     "item": "https://movero-sensor.de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Hinter den Kulissen",
+     "item": "https://movero-sensor.de/hinter-den-kulissen/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/ratgeber/ratgeber.css" />
+<style>
+  .von { display:flex; gap:14px; align-items:center; font-size:15px; line-height:1.5; color:var(--muted); margin:22px 0 30px; }
+  .von img { border-radius:50%; flex:none; } .von b { color:var(--ink); }
+  .art figure { margin:28px 0; }
+  .art figure img { display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--line); }
+  .art figcaption { font-size:15px; line-height:1.5; color:var(--muted); margin-top:10px; }
+  .art figcaption a { text-decoration:underline; text-underline-offset:3px; }
+  .art .klein { max-width:300px; margin-left:auto; margin-right:auto; }
+  .yt { display:grid; grid-template-columns:270px 1fr; gap:24px; align-items:center; }
+  .yt button, .yt iframe { display:block; position:relative; width:100%; aspect-ratio:9/16; padding:0; border:0; border-radius:18px; overflow:hidden; background:#111; cursor:pointer; }
+  .art .yt button img { width:100%; height:100%; object-fit:cover; border:0; border-radius:0; }
+  .yt .play { position:absolute; inset:0; margin:auto; width:72px; height:72px; border-radius:50%; background:var(--accent); color:#fff; font-size:28px; line-height:72px; text-align:center; text-indent:4px; }
+  .yt button:focus-visible { outline:3px solid var(--warm); outline-offset:3px; }
+  @media (max-width:620px) { .yt { grid-template-columns:1fr; justify-items:center; } .yt button, .yt iframe { max-width:290px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/icon-192.png" alt="movero-sensor" />movero-sensor</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/#so">So funktioniert's</a>
+      <a href="/#vergleich">Vergleich</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/ratgeber/">Ratgeber</a>
+      <a class="btn" href="https://app.movero-sensor.de">Zur App</a>
+      <a class="btn pri" href="/vorbestellen/">Vorbestellen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="art">
+<nav class="crumb" aria-label="Brotkrumen"><a href="/">Startseite</a></nav>
+<article>
+<h1>Hinter den Kulissen: Wie aus der Sorge um Oma ein Sensor wurde</h1>
+<p class="lead">Vor einigen Jahren wussten wir nie genau, ob bei unserer Oma allein zu Hause alles in Ordnung ist. Hier erzähle ich, wie daraus ein eigenes Gerät wurde und was unterwegs schiefging.</p>
+<div class="von"><img src="/erfinder.jpg" width="56" height="56" alt="" /><span>Von <b>Christoph Außem</b>, Erfinder und Entwickler von movero-sensor<br />17. Dezember 2026</span></div>
+
+<figure class="yt">
+<button type="button" data-yt="vCllg7duKUY" aria-label="Video abspielen: Christoph Außem stellt movero-sensor vor, gut zwei Minuten">
+<img src="/hinter-den-kulissen/video.jpg" width="480" height="854" alt="" /><span class="play" aria-hidden="true">▶</span></button>
+<figcaption>Die Kurzfassung in gut zwei Minuten. Erst wenn Sie auf Abspielen klicken, lädt das Video von YouTube. Dabei werden Daten an Google übertragen. <a href="https://www.youtube.com/shorts/vCllg7duKUY" rel="noopener">Direkt bei YouTube ansehen</a></figcaption>
+</figure>
+
+<h2>Jeden Tag dieselbe Frage</h2>
+<p>Einen normalen Hausnotruf hatten wir. Der hilft aber nur, wenn jemand den Knopf drückt. Was uns fehlte, war etwas anderes: ein Zeichen, dass zu Hause alles seinen gewohnten Gang geht, ohne dass wir jeden Tag aus Ungewissheit anrufen.</p>
+<p>Der erste Versuch war ein einfacher Bewegungsmelder in Home Assistant, einer Software für die Haussteuerung. Daraus wuchs nach und nach ein eigenes Gerät. Vier Dinge musste es können:</p>
+<ol>
+<li>Es zeigt uns jeden Tag, dass die gewohnte Bewegung stattfindet.</li>
+<li>Es funktioniert ohne WLAN und ohne Internetanschluss in der Wohnung.</li>
+<li>Es läuft auf mehreren Handys, für die Kinder und die Enkel.</li>
+<li>Es meldet sich von selbst, wenn die Bewegung zu lange ausbleibt.</li>
+</ol>
+<p>Vor allem der zweite Punkt hat alles Weitere bestimmt. Wer den Sensor in der Wohnung hat, soll nichts einstellen müssen. Kein Passwort, kein Koppeln, kein Zusatzgerät. Deshalb hat movero-sensor ein eigenes Mobilfunkmodem mit SIM-Karte: einstecken, fertig.</p>
+
+<h2>Die erste eigene Platine</h2>
+<p>Im März 2023 entstand der erste Entwurf einer eigenen Platine. Ich kann einen Schaltplan skizzieren und Bauteile auf einem Steckbrett verdrahten. Eine Platine so zu entwerfen, dass sie in ein kleines Sensorgehäuse passt, ist ein eigener Beruf. Das hat eine Fachkraft übernommen, die ich online gefunden habe.</p>
+<figure><img src="/hinter-den-kulissen/platine-2023.jpg" loading="lazy" width="1608" height="492" alt="Computerbild des ersten Platinenentwurfs in mehreren Ansichten, in Blau und in Gelb" /><figcaption>Der erste Entwurf aus dem März 2023.</figcaption></figure>
+<p>Auf Anhieb gepasst hat es nicht. Es brauchte mehrere Runden. Dann blieb das Projekt über ein Jahr liegen.</p>
+<p>Anfang 2026 ging es mit einer überarbeiteten Platine weiter, und diesmal schnell. KI-Werkzeuge, vor allem Claude, haben mir bei der Programmierung sehr geholfen. Im Juni standen der Server und die erste Fassung der Android-App, und das Projekt bekam seinen Namen: movero.</p>
+<figure class="klein"><img src="/hinter-den-kulissen/platine-2026.jpg" loading="lazy" width="376" height="444" alt="Computerbild der Platine in Version 4.2 mit Prozessor, Bewegungsmelder, SIM-Kartenhalter und Antenne" /><figcaption>Version 4.2 aus dem September 2026: oben der Prozessor, darunter der weiße Bewegungsmelder, rechts die SIM-Karte, links in Rot die Mobilfunkantenne.</figcaption></figure>
+
+<h2>Der Sensor, der Gespenster sah</h2>
+<p>Ein Bewegungsmelder reagiert empfindlich, und wenige Zentimeter daneben funkt bei uns ein Mobilfunkmodem. Das Ergebnis: Während das Modem sendete, meldete der Sensor Bewegung, obwohl niemand im Raum war.</p>
+<p>Deshalb hört der Sensor jetzt weg, solange das Modem funkt, und zählt erst wieder, wenn der Funk bestätigt aus ist. Wie wichtig das ist, zeigte eine Nacht, in der das Modem auf den Befehl zum Abschalten nicht antwortete. Der Sensor zählte 38 Bewegungen pro Stunde in einem leeren Raum. In den Stunden davor, mit ausgeschaltetem Funk, war es keine einzige.</p>
+<p>Daraus wurde eine Regel, die mir besonders wichtig ist: Hat der Sensor eine Zeit lang nicht hingehört, steht dort „keine Daten“ und nicht „keine Bewegung“. Stille und fehlende Information sind zwei verschiedene Dinge.</p>
+
+<h2>Der Fehler, der erst nach sechs Tagen auftrat</h2>
+<p>Der unangenehmste Fehler zeigte sich erst im Dauerbetrieb. Ein Gerät war erreichbar, schickte pünktlich seine Meldungen und sah trotzdem tagelang keine Bewegung.</p>
+<p>Die Ursache war ein interner Zähler, der nach gut sechs Tagen überläuft. Danach hielt der Sensor eine längst abgelaufene Wartezeit für noch nicht vorbei und verwarf jede Bewegung. In der aktuellen Gerätesoftware ist das behoben. Ein kurzer Test hätte so einen Fehler nie gefunden.</p>
+
+<h2>Warum eine verlorene Meldung nichts ausmacht</h2>
+<p>Mobilfunk in der hintersten Ecke einer Wohnung ist nicht immer zuverlässig. Deshalb schickt der Sensor mit jeder Meldung auch die Minuten davor noch einmal mit. Geht eine Meldung verloren, füllt die nächste die Lücke. Kurze Ausfälle heilen so von selbst.</p>
+<p>In der App sehen Sie am Ende etwas ganz Einfaches: einen Strich für jede Minute mit Bewegung. Die wichtigste Angabe ist aber eine einzige Zeile, nämlich wann die letzte Bewegung war.</p>
+<figure class="klein"><img src="/shot-verlauf.jpg" loading="lazy" width="640" height="1422" alt="Verlauf der letzten sieben Tage in der Android-App, jede Minute mit Bewegung als blauer Strich" /><figcaption>Sieben Tage auf einen Blick in der Android-App.</figcaption></figure>
+
+<h2>Wo wir heute stehen</h2>
+<p>Die ersten Geräte sind bei Testerinnen und Testern im Einsatz. Ihre Rückmeldungen helfen uns, Gerät und App weiter zu verbessern.</p>
+<p>movero-sensor ersetzt keinen Hausnotruf und ist kein medizinisches Gerät. Es beantwortet die eine Frage, mit der alles anfing: Geht zu Hause alles seinen gewohnten Gang?</p>
+<p>Sie möchten es technisch genauer wissen? Auf meiner eigenen Seite beschreibe ich <a href="https://qrist0ph.eu/movero/" rel="noopener">den Aufbau des Sensors im Detail</a> (auf Englisch).</p>
+
+<div class="box"><h2>Kennen Sie diese Frage auch?</h2>
+<p>movero-sensor benachrichtigt Sie, wenn die gewohnte Bewegung zu lange ausbleibt. Ohne Kamera und ohne WLAN in der Wohnung.</p>
+<a class="btn pri" href="/">So funktioniert movero-sensor</a></div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand"><img src="/icon-192.png" alt="" />movero-sensor</div>
+        <p class="imp">Ein Produkt der yaico GmbH<br />Niklausstraße 17, 50354 Hürth<br />
+           HRB 126793, Amtsgericht Köln<br />
+           <a href="mailto:support@movero-sensor.de">support@movero-sensor.de</a></p>
+      </div>
+      <div class="links">
+        <b style="color:var(--ink)">Inaktivitätsmelder</b>
+        <a href="/#inaktivitaetsmelder">Was ist ein Inaktivitätsmelder?</a>
+        <a href="/#so">So funktioniert's</a>
+        <a href="/#vergleich">Vergleich mit dem Hausnotruf</a>
+        <a href="/#einsatz">Einsatzbereiche</a>
+        <a href="/#faq">Häufige Fragen</a>
+        <a href="/ratgeber/">Ratgeber</a>
+        <a href="/hinter-den-kulissen/">Hinter den Kulissen</a>
+      </div>
+      <div class="links">
+        <b style="color:var(--ink)">movero-sensor</b>
+        <a href="/#pflegedienste">Für Pflegedienste</a>
+        <a href="https://play.google.com/store/apps/details?id=de.yaico.movero">Android-App bei Google Play</a>
+        <a href="https://app.movero-sensor.de">Web-App</a>
+      </div>
+      <div class="links">
+        <b style="color:var(--ink)">Rechtliches</b>
+        <a href="https://app.movero-sensor.de/datenschutz">Datenschutzerklärung</a>
+        <a href="#" onclick="mvResetConsent(); return false;">Cookie-Einstellungen</a>
+        <a href="https://app.movero-sensor.de/konto-loeschen">Konto &amp; Daten löschen</a>
+      </div>
+    </div>
+    <div class="fine">© 2026 yaico GmbH · movero™ · Alle Rechte vorbehalten.<br />Made with ❤️ in Hürth/Cologne</div>
+  </div>
+</footer>
+
+<div id="mv-consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:620px;margin:0 auto;
+     background:#fff;border:1px solid #e8e0d4;border-radius:16px;padding:18px 20px;box-shadow:0 20px 50px -20px rgba(90,60,30,.45);font-size:15px;line-height:1.5">
+  Wir möchten messen, ob unsere Anzeigen bei Google, Facebook und Instagram zu Anfragen führen. Dafür setzen Google und Meta Cookies – nur mit Ihrer Einwilligung.
+  <a href="https://app.movero-sensor.de/datenschutz" style="text-decoration:underline">Datenschutz</a>
+  <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+    <button type="button" data-c="granted" style="font:inherit;font-weight:600;padding:9px 18px;border-radius:12px;border:2px solid #2f855a;background:#2f855a;color:#fff;cursor:pointer">Einverstanden</button>
+    <button type="button" data-c="denied" style="font:inherit;font-weight:600;padding:9px 18px;border-radius:12px;border:2px solid #e8e0d4;background:#fff;color:#2d2a26;cursor:pointer">Ablehnen</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById("mv-consent");
+    if (window.MV_BANNER_OFF) { box.remove(); return; }
+    if (mvConsent) return;
+    box.hidden = false;
+    box.addEventListener("click", function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute("data-c");
+      if (!v) return;
+      try { localStorage.setItem("mv-consent", v); } catch (err) {}
+      gtag("consent", "update", { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+      window.dispatchEvent(new CustomEvent("mv-consent", { detail: v }));
+      box.hidden = true;
+    });
+  })();
+</script>
+
+<script>
+  // Einwilligung widerrufen/aendern (Link "Cookie-Einstellungen" im Footer):
+  // gespeicherte Wahl und vorhandene Google-/Meta-Cookies entfernen, Banner neu zeigen.
+  function mvResetConsent() {
+    // Messtest: Banner ist aus, daher ist der Footer-Link ein echter Widerspruch
+    // ("denied") statt eines Zuruecksetzens - sonst waere er wirkungslos.
+    try {
+      if (window.MV_BANNER_OFF) { localStorage.setItem("mv-consent", "denied"); }
+      else { localStorage.removeItem("mv-consent"); }
+    } catch (e) {}
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (/^(_ga|_gid|_gcl|_fbp|_fbc)/.test(n)) {
+        ["", "; domain=.movero-sensor.de", "; domain=movero-sensor.de"].forEach(function (d) {
+          document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+        });
+      }
+    });
+    location.reload();
+  }
+</script>
+<script>
+  // YouTube erst nach Klick laden, vorher geht keine Anfrage an Google raus.
+  document.querySelectorAll("[data-yt]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1";
+      f.title = "Christoph Außem stellt movero-sensor vor";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      b.replaceWith(f); f.focus();
+    });
+  });
+</script>
+</body>
+</html>
