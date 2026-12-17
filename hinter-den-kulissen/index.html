@@ -29,10 +29,10 @@
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#fbf8f3" />
 <title>Wie movero entstand: Von Omas Wohnung zum Sensor</title>
-<meta name="description" content="Christoph Außem erzählt, wie movero-sensor entstand: von der Sorge um die Oma über die erste eigene Platine bis zu Fehlern, die lange niemand sah. Mit Video." />
+<meta name="description" content="Christoph Außem erzählt, wie movero-sensor entstand: von der Sorge um die Oma über den Prototyp auf dem Steckbrett bis zur eigenen Platine. Mit Video." />
 <link rel="canonical" href="https://movero-sensor.de/hinter-den-kulissen/" />
 <meta property="og:title" content="Wie movero entstand: Von Omas Wohnung zum Sensor" />
-<meta property="og:description" content="Christoph Außem erzählt, wie movero-sensor entstand: von der Sorge um die Oma über die erste eigene Platine bis zu Fehlern, die lange niemand sah. Mit Video." />
+<meta property="og:description" content="Christoph Außem erzählt, wie movero-sensor entstand: von der Sorge um die Oma über den Prototyp auf dem Steckbrett bis zur eigenen Platine. Mit Video." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://movero-sensor.de/hinter-den-kulissen/" />
 <meta property="og:site_name" content="movero-sensor" />
@@ -45,7 +45,7 @@
   {
    "@type": "Article",
    "headline": "Hinter den Kulissen: Wie aus der Sorge um Oma ein Sensor wurde",
-   "description": "Christoph Außem erzählt, wie movero-sensor entstand: von der Sorge um die Oma über die erste eigene Platine bis zu Fehlern, die lange niemand sah. Mit Video.",
+   "description": "Christoph Außem erzählt, wie movero-sensor entstand: von der Sorge um die Oma über den Prototyp auf dem Steckbrett bis zur eigenen Platine. Mit Video.",
    "datePublished": "2026-12-17",
    "dateModified": "2026-12-17",
    "inLanguage": "de-DE",
@@ -130,7 +130,7 @@
 <nav class="crumb" aria-label="Brotkrumen"><a href="/">Startseite</a></nav>
 <article>
 <h1>Hinter den Kulissen: Wie aus der Sorge um Oma ein Sensor wurde</h1>
-<p class="lead">Vor einigen Jahren wussten wir nie genau, ob bei unserer Oma allein zu Hause alles in Ordnung ist. Hier erzähle ich, wie daraus ein eigenes Gerät wurde und was unterwegs schiefging.</p>
+<p class="lead">Vor einigen Jahren wussten wir nie genau, ob bei unserer Oma allein zu Hause alles in Ordnung ist. Hier erzähle ich, wie daraus nach und nach ein eigenes Gerät wurde.</p>
 <div class="von"><img src="/erfinder.jpg" width="56" height="56" alt="" /><span>Von <b>Christoph Außem</b>, Erfinder und Entwickler von movero-sensor<br />17. Dezember 2026</span></div>
 
 <figure class="yt">
@@ -160,15 +160,6 @@
 <p>Auf diesen frühen Platinen saß übrigens noch ein Mikrofon, mit dem ich am Anfang experimentiert habe. Die Software des Sensors wertet es nicht aus. In der neuesten Version der Platine ist es ganz weggefallen.</p>
 <p>Anfang 2026 ging es mit einer überarbeiteten Platine weiter, und diesmal schnell. KI-Werkzeuge, vor allem Claude, haben mir bei der Programmierung sehr geholfen. Im Juni standen der Server und die erste Fassung der Android-App, und das Projekt bekam seinen Namen: movero.</p>
 <figure class="klein"><img src="/hinter-den-kulissen/platine-2026.jpg" loading="lazy" width="376" height="444" alt="Computerbild der Platine in Version 4.2 mit Prozessor, Bewegungsmelder, SIM-Kartenhalter und Antenne" /><figcaption>Version 4.2 aus dem September 2026: oben der Prozessor, darunter der weiße Bewegungsmelder, rechts die SIM-Karte, links in Rot die Mobilfunkantenne.</figcaption></figure>
-
-<h2>Der Sensor, der Gespenster sah</h2>
-<p>Ein Bewegungsmelder reagiert empfindlich, und wenige Zentimeter daneben funkt bei uns ein Mobilfunkmodem. Das Ergebnis: Während das Modem sendete, meldete der Sensor Bewegung, obwohl niemand im Raum war.</p>
-<p>Deshalb hört der Sensor jetzt weg, solange das Modem funkt, und zählt erst wieder, wenn der Funk bestätigt aus ist. Wie wichtig das ist, zeigte eine Nacht, in der das Modem auf den Befehl zum Abschalten nicht antwortete. Der Sensor zählte 38 Bewegungen pro Stunde in einem leeren Raum. In den Stunden davor, mit ausgeschaltetem Funk, war es keine einzige.</p>
-<p>Daraus wurde eine Regel, die mir besonders wichtig ist: Hat der Sensor eine Zeit lang nicht hingehört, steht dort „keine Daten“ und nicht „keine Bewegung“. Stille und fehlende Information sind zwei verschiedene Dinge.</p>
-
-<h2>Der Fehler, der erst nach sechs Tagen auftrat</h2>
-<p>Der unangenehmste Fehler zeigte sich erst im Dauerbetrieb. Ein Gerät war erreichbar, schickte pünktlich seine Meldungen und sah trotzdem tagelang keine Bewegung.</p>
-<p>Die Ursache war ein interner Zähler, der nach gut sechs Tagen überläuft. Danach hielt der Sensor eine längst abgelaufene Wartezeit für noch nicht vorbei und verwarf jede Bewegung. In der aktuellen Gerätesoftware ist das behoben. Ein kurzer Test hätte so einen Fehler nie gefunden.</p>
 
 <h2>Warum eine verlorene Meldung nichts ausmacht</h2>
 <p>Mobilfunk in der hintersten Ecke einer Wohnung ist nicht immer zuverlässig. Deshalb schickt der Sensor mit jeder Meldung auch die Minuten davor noch einmal mit. Geht eine Meldung verloren, füllt die nächste die Lücke. Kurze Ausfälle heilen so von selbst.</p>
