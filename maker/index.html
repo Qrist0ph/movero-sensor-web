@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<!-- Google tag: GA4 movero-sensor.de + Google-Ads-Conversion. Consent Mode v2: ohne Einwilligung keine Cookies. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Banner aktiv: ohne Einwilligung bleibt alles auf "denied". (Messtest bis 2026-10-15 beendet;
+  // zum Abschalten diese Zeile auf true setzen, auf allen Seiten.)
+  window.MV_BANNER_OFF = false;
+  var mvConsent = null;
+  try { mvConsent = localStorage.getItem("mv-consent"); } catch (e) {}
+  // Ein ausdruecklicher Widerspruch ("denied") gilt auch im Messtest weiter.
+  var mvState = mvConsent === "denied" ? "denied"
+              : (window.MV_BANNER_OFF || mvConsent === "granted") ? "granted" : "denied";
+  gtag("consent", "default", { ad_storage: mvState, ad_user_data: mvState, ad_personalization: mvState, analytics_storage: mvState });
+  gtag("js", new Date());
+  gtag("config", "G-FT42Y9N7FM");     // GA4-Property movero-sensor.de (Konto yaico)
+  gtag("config", "AW-17421259519");   // Google Ads yaico AI – Conversion "movero Vorbestellung" (/danke)
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FT42Y9N7FM"></script>
+<script defer src="/meta-pixel.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#fbf8f3" />
+<title>movero-sensor für Maker: ESP32-S3, NB-IoT, API und Home Assistant</title>
+<meta name="description" content="Was im movero-sensor steckt: ESP32-S3, SIM7080G und MicroPython. Dazu Flashen per USB, REST-API mit eigenem Token, Home Assistant und MCP-Server." />
+<link rel="canonical" href="https://movero-sensor.de/maker/" />
+<meta property="og:title" content="movero-sensor für Maker: ESP32-S3, NB-IoT, API und Home Assistant" />
+<meta property="og:description" content="Was im movero-sensor steckt: ESP32-S3, SIM7080G und MicroPython. Dazu Flashen per USB, REST-API mit eigenem Token, Home Assistant und MCP-Server." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://movero-sensor.de/maker/" />
+<meta property="og:site_name" content="movero-sensor" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:image" content="https://movero-sensor.de/maker/platine-boot-taste.jpg" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "movero-sensor für Maker: Was drinsteckt und wie du an deine Daten kommst",
+   "description": "Was im movero-sensor steckt: ESP32-S3, SIM7080G und MicroPython. Dazu Flashen per USB, REST-API mit eigenem Token, Home Assistant und MCP-Server.",
+   "datePublished": "2026-12-21",
+   "dateModified": "2026-12-21",
+   "inLanguage": "de-DE",
+   "mainEntityOfPage": "https://movero-sensor.de/maker/",
+   "image": "https://movero-sensor.de/maker/platine-boot-taste.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "Christoph Außem",
+    "url": "https://qrist0ph.eu/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "yaico GmbH",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://movero-sensor.de/icon-512.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Startseite",
+     "item": "https://movero-sensor.de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Für Maker",
+     "item": "https://movero-sensor.de/maker/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/ratgeber/ratgeber.css" />
+<style>
+  .von { display:flex; gap:14px; align-items:center; font-size:15px; line-height:1.5; color:var(--muted); margin:22px 0 30px; }
+  .von img { border-radius:50%; flex:none; } .von b { color:var(--ink); }
+  .art h3 { font-size:1.2rem; line-height:1.3; margin:32px 0 8px; }
+  .art figure { margin:28px 0; }
+  .art figure img { display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--line); }
+  .art figcaption { font-size:15px; line-height:1.5; color:var(--muted); margin-top:10px; }
+  .art .mittel { max-width:420px; margin-left:auto; margin-right:auto; }
+  .art code { font:15px/1.5 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace; background:var(--bg2); border-radius:6px; padding:2px 6px; overflow-wrap:anywhere; }
+  .art pre { background:#2d2a26; color:#f4eee5; border-radius:16px; padding:18px 20px; margin:18px 0; overflow-x:auto; }
+  .art pre code { background:none; padding:0; color:inherit; font-size:14.5px; overflow-wrap:normal; }
+  .art .tab table { min-width:520px; }
+  .art .tab td:first-child { white-space:nowrap; font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/icon-192.png" alt="movero-sensor" />movero-sensor</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/#so">So funktioniert's</a>
+      <a href="/#vergleich">Vergleich</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/ratgeber/">Ratgeber</a>
+      <a class="btn" href="https://app.movero-sensor.de">Zur App</a>
+      <a class="btn pri" href="/vorbestellen/">Vorbestellen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="art">
+<nav class="crumb" aria-label="Brotkrumen"><a href="/">Startseite</a></nav>
+<article>
+<h1>movero-sensor für Maker: Was drinsteckt und wie du an deine Daten kommst</h1>
+<p class="lead">movero-sensor ist ein Bewegungsmelder mit ESP32-S3 und eigenem Mobilfunkmodem. Hier steht, wie er aufgebaut ist, wo es bei der Entwicklung gehakt hat, wie du ihn per USB flashst und über welche Schnittstellen du deine Daten abholst.</p>
+<div class="von"><img src="/erfinder.jpg" width="56" height="56" alt="" /><span>Von <b>Christoph Außem</b>, Erfinder und Entwickler von movero-sensor<br />21. Dezember 2026</span></div>
+
+<div class="kurz"><b>Kurz gesagt</b>
+<ul>
+<li>ESP32-S3 und SIM7080G (NB-IoT), die Firmware ist in MicroPython geschrieben.</li>
+<li>USB-C am Gerät, BOOT-Taste auf der Platine: Flashen geht mit esptool, ohne Programmiergerät.</li>
+<li>Deine Daten bekommst du über eine REST-API mit eigenem Token, über eine <a href="https://github.com/Qrist0ph/movero-homeassistant" rel="noopener">Integration für Home Assistant (HACS)</a> und über einen MCP-Server für KI-Assistenten.</li>
+<li>Quelloffen ist das Gerät nicht. Was veröffentlicht ist und was nicht, steht weiter unten.</li>
+</ul></div>
+
+<h2>Was im Gehäuse steckt</h2>
+<figure class="mittel"><img src="/maker/platine-boot-taste.jpg" width="677" height="975" alt="Geöffnetes Gehäuse mit grüner Platine: unten der USB-C-Anschluss und das ESP32-S3-Modul, in der Mitte der runde Bewegungsmelder, oben der SIM-Kartenhalter und die rote Mobilfunkantenne. Ein grüner Pfeil zeigt auf die BOOT-Taste links neben dem ESP32-Modul." /><figcaption>Platine V4.1 im geöffneten Gehäuse. Der grüne Pfeil zeigt auf die BOOT-Taste. Das Mikrofon oben in der Mitte stammt aus frühen Versuchen, die Firmware wertet es nicht aus. In V4.2 ist es weggefallen.</figcaption></figure>
+<div class="tab"><table>
+<thead><tr><th>Bauteil</th><th>Aufgabe</th></tr></thead>
+<tbody>
+<tr><td>ESP32-S3-WROOM-1</td><td>Mikrocontroller. Läuft mit 80 statt 240 MHz, das spart Strom.</td></tr>
+<tr><td>SIM7080G</td><td>Mobilfunkmodem für NB-IoT, über UART mit AT-Befehlen angesteuert.</td></tr>
+<tr><td>IoT-SIM</td><td>Eingelegte SIM-Karte von 1NCE. Das Gerät braucht kein WLAN.</td></tr>
+<tr><td>PIR-Sensor</td><td>Passiver Infrarot-Bewegungsmelder mit digitalem Ausgang.</td></tr>
+<tr><td>USB-C</td><td>Stromversorgung und Datenverbindung zum ESP32-S3.</td></tr>
+<tr><td>BOOT-Taste</td><td>Bringt den ESP32-S3 beim Einstecken in den Download-Modus.</td></tr>
+</tbody>
+</table></div>
+<p>Die Firmware läuft auf MicroPython. Für ein Gerät, das alle paar Minuten ein paar Kilobyte verschickt, reicht das gut aus, und ich kann am Gerät über die serielle Konsole nachsehen, was gerade passiert.</p>
+
+<h2>Wie die Daten laufen</h2>
+<p>Der Sensor zählt Bewegungen je Minute und legt sie in einen Ringpuffer mit 96 Plätzen. Etwa alle 20 Minuten bucht sich das Modem ein und schickt den ganzen Puffer per MQTT an den Server. Jede Meldung enthält also die letzten 96 Minuten. Geht eine Meldung verloren, füllt die nächste die Lücke.</p>
+<p>Zusätzlich stehen in der Meldung die einzelnen Auslösungen der letzten 40 Minuten mit Zeitpunkt und Dauer. Eine Meldung darf höchstens 3072 Bytes groß sein. Wird es eng, fallen die ältesten Einzelereignisse weg, der Minutenpuffer bleibt immer vollständig.</p>
+<p>Daraus folgt eine Einschränkung, die du kennen solltest: Eine Bewegung siehst du erst mit der nächsten Meldung, also bis zu rund 20 Minuten später. Der Sensor zeigt, ob in einer Wohnung der gewohnte Alltag stattfindet. Um bei Bewegung das Licht einzuschalten, ist er das falsche Gerät.</p>
+
+<h2>Wo es gehakt hat: Der Sender stört den Bewegungsmelder</h2>
+<p>Das hartnäckigste Problem waren Auslösungen, obwohl sich niemand bewegt hatte. Die Ursache war der eigene Funk: Wenn das Modem sendet, koppelt Hochfrequenz in den PIR-Sensor ein, und der meldet Bewegung.</p>
+<p>Gemessen habe ich das mit abgedecktem Sensor, sodass jede Auslösung ein Artefakt sein musste. Blieb das Modem dauerhaft eingebucht, kamen in 22 Minuten vier falsche Auslösungen durch. Ein eingebuchtes Modem funkt nämlich auch von sich aus, ohne dass die Firmware etwas davon mitbekommt.</p>
+<p>Die Lösung hat drei Teile:</p>
+<ol>
+<li>Zwischen zwei Meldungen ist das Modem ganz abgeschaltet (<code>AT+CFUN=0</code>). In einem Zyklus von 20,5 Minuten ist der Funk 20 Minuten aus. In der Messung kam damit in 46 Minuten keine falsche Auslösung mehr durch.</li>
+<li>Während das Modem sendet, verwirft die Firmware das Signal des Bewegungsmelders. Diese Fenster sind bekannt, weil die Firmware sie selbst auslöst.</li>
+<li>Der Server filtert noch einmal: Sehr kurze Auslösungen und einzelne Auslösungen ohne zweite in der Nähe zählen nicht.</li>
+</ol>
+<p>Dasselbe gilt für das WLAN des ESP32. Ein dauerhaft laufender Hotspot löste den Bewegungsmelder jede Minute aus. Der Hotspot für die Einrichtung ist deshalb nur für ein kurzes Zeitfenster an.</p>
+
+<h2>Firmware per USB aufspielen</h2>
+<p>Der USB-C-Anschluss führt direkt zum ESP32-S3. Du brauchst kein Programmiergerät und keinen Adapter, nur ein USB-Kabel, das auch Daten überträgt, und <a href="https://docs.espressif.com/projects/esptool/" rel="noopener">esptool</a>.</p>
+<ol>
+<li>Gehäuse öffnen: mit einem schmalen Schraubendreher unten in die Fuge gehen und die beiden Hälften auseinanderhebeln.</li>
+<li>USB-Kabel abziehen, die BOOT-Taste gedrückt halten und das Kabel bei gedrückter Taste wieder anstecken. Der ESP32-S3 startet im Download-Modus und meldet sich am Rechner als serielle Schnittstelle.</li>
+<li>Die Firmware schreiben. Unsere Firmware ist ein einziges Abbild, das an Adresse 0 geschrieben wird:
+<pre><code>python -m esptool --chip esp32s3 write_flash 0x0 firmware.bin</code></pre></li>
+<li>Kabel abziehen, fünf Sekunden warten, ohne Taste wieder anstecken. Der Strom muss einmal ganz weg sein, sonst bleibt der ESP32-S3 im Download-Modus.</li>
+</ol>
+<p>Im Normalbetrieb meldet sich das Gerät am selben Anschluss als MicroPython-Konsole. Dort liest du mit, was die Firmware tut.</p>
+
+<h3>Eigene Firmware</h3>
+<p>Der Bootloader ist nicht gesperrt. Auf dem Gerät läuft, was du mit esptool schreibst, also zum Beispiel ein eigenes MicroPython-Abbild oder ein eigenes Projekt mit ESP-IDF oder Arduino. Die wichtigsten Anschlüsse auf der Platine V4.1:</p>
+<div class="tab"><table>
+<thead><tr><th>Funktion</th><th>Anschluss am ESP32-S3</th></tr></thead>
+<tbody>
+<tr><td>Modem SIM7080G</td><td>UART mit 115200 Baud, TX an GPIO 21, RX an GPIO 47</td></tr>
+<tr><td>Bewegungsmelder</td><td>GPIO 9, digital</td></tr>
+<tr><td>LED grün</td><td>GPIO 11, leuchtet bei LOW</td></tr>
+<tr><td>LED rot</td><td>GPIO 10</td></tr>
+</tbody>
+</table></div>
+<p>Zwei Dinge solltest du vorher wissen. Das Flashen überschreibt den ganzen Speicher, auch die Zugangsdaten, mit denen sich das Gerät bei unserem Server anmeldet. Mit eigener Firmware sendet es also nicht mehr an movero. Und eigene Firmware betreibst du auf eigene Verantwortung.</p>
+<p>Zurück zum Originalzustand kommst du mit unserem Update-Paket. Es schreibt die Originalfirmware und holt die Zugangsdaten für dein Gerät neu vom Server. Dafür meldest du dich mit einem Token aus der Web-App an. Schreib mir, wenn du das Paket brauchst.</p>
+
+<h2>An die eigenen Daten kommen</h2>
+<p>Alle drei Wege nutzen dieselbe Anmeldung: ein persönliches Token. Du erzeugst es in der <a href="https://app.movero-sensor.de" rel="noopener">Web-App</a> oben rechts unter „API-Token“. Es wird genau einmal angezeigt, hat die Rechte deines Kontos und lässt sich jederzeit widerrufen.</p>
+
+<h3>REST-API</h3>
+<p>Die Liste deiner Sensoren mit dem aktuellen Stand:</p>
+<pre><code>curl -H "Authorization: Bearer movero_pat_..." \
+  https://app.movero-sensor.de/api/devices</code></pre>
+<p>Die Antwort ist JSON. Ein Ausschnitt mit den wichtigsten Feldern:</p>
+<pre><code>[
+  {
+    "id": "8988228066603839xxxx",
+    "label": "Wohnzimmer",
+    "status": "ok",
+    "last_motion_epoch": 1797846120,
+    "inactivity_s": 412.5,
+    "pir": [0, 0, 3, 1, 0, 0]
+  }
+]</code></pre>
+<p><code>status</code> ist <code>ok</code>, <code>alarm</code>, <code>offline</code> oder <code>expired</code>. <code>pir</code> enthält die Bewegungen je Minute, die neueste zuerst. Weitere Endpunkte:</p>
+<ul>
+<li><code>GET /api/devices/{id}/history?days=7</code> liefert den Verlauf je Minute für bis zu 31 Tage und eine Auswertung nach Wochentag und Stunde.</li>
+<li><code>GET /api/devices/{id}/events</code> liefert das Protokoll der Alarme und Einstellungsänderungen.</li>
+</ul>
+
+<h3>Home Assistant</h3>
+<p>Die Integration liegt offen auf GitHub: <a href="https://github.com/Qrist0ph/movero-homeassistant" rel="noopener">Qrist0ph/movero-homeassistant</a>, MIT-Lizenz. Du fügst diese Adresse in HACS unter „Benutzerdefinierte Repositories“ als Integration hinzu und trägst bei der Einrichtung dein Token ein:</p>
+<pre><code>https://github.com/Qrist0ph/movero-homeassistant</code></pre>
+<p>Jeder Sensor erscheint als Gerät mit Bewegung, Alarm, Verbindung, letzter Aktivität und Status. Für Automationen ist der Alarm gedacht: Er schaltet ein, wenn die Bewegung länger ausbleibt als eingestellt.</p>
+<p>Die Integration fragt unseren Server ab, nicht das Gerät. Der Sensor hängt am Mobilfunk und ist nie in deinem Heimnetz. Bewegung kommt in Home Assistant deshalb mit derselben Verzögerung an wie in der App. Die Integration ist noch jung. Wenn etwas nicht funktioniert, freue ich mich über ein <a href="https://github.com/Qrist0ph/movero-homeassistant/issues" rel="noopener">Issue auf GitHub</a>.</p>
+
+<h3>MCP-Server für KI-Assistenten</h3>
+<p>Unter <code>https://app.movero-sensor.de/mcp</code> läuft ein MCP-Server. Damit kann ein KI-Assistent wie Claude deine Sensoren abfragen, zum Beispiel: „War heute Morgen Bewegung in der Küche?“ In Claude Code richtest du ihn so ein:</p>
+<pre><code>claude mcp add --transport http movero https://app.movero-sensor.de/mcp \
+  --header "Authorization: Bearer movero_pat_..."</code></pre>
+<p>Es gibt sechs Werkzeuge: <code>list_devices</code>, <code>get_device</code>, <code>get_activity</code> und <code>get_events</code> lesen, <code>set_alarm</code> und <code>set_label</code> ändern. Die beiden ändernden zeigen zuerst nur, was sich ändern würde, und schreiben erst nach einer Bestätigung. Beachte: Was der Assistent abfragt, geht an den Anbieter des Assistenten.</p>
+
+<h2>Was nicht offen ist</h2>
+<p>Damit du es nicht erst nach dem Kauf merkst:</p>
+<ul>
+<li>Der Quellcode der Firmware und des Servers ist nicht veröffentlicht, der Schaltplan auch nicht. Offen sind die <a href="https://github.com/Qrist0ph/movero-homeassistant" rel="noopener">Integration für Home Assistant</a> und die Schnittstellen auf dieser Seite.</li>
+<li>Mit der Originalfirmware sendet das Gerät nur an unseren Server. Eine lokale Schnittstelle im Heimnetz gibt es nicht.</li>
+<li>Der Mobilfunk kostet laufend Geld. Der Betrieb läuft deshalb über ein Abo.</li>
+</ul>
+
+<div class="box"><h2>Fragen, Kritik, Ideen?</h2>
+<p>Ich habe das Gerät selbst entwickelt und lese jede Rückmeldung. Was würdest du anders bauen? Welche Schnittstelle fehlt dir? Schreib mir an <a href="mailto:christoph@movero-sensor.de">christoph@movero-sensor.de</a>.</p>
+<p>Wie das Projekt entstand, erzähle ich in <a href="/hinter-den-kulissen/">Hinter den Kulissen</a>. Den Aufbau des Sensors beschreibe ich ausführlicher <a href="https://qrist0ph.eu/movero/" rel="noopener">auf meiner eigenen Seite</a> (auf Englisch).</p></div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand"><img src="/icon-192.png" alt="" />movero-sensor</div>
+        <p class="imp">Ein Produkt der yaico GmbH<br />Niklausstraße 17, 50354 Hürth<br />
+           HRB 126793, Amtsgericht Köln<br />
+           <a href="mailto:support@movero-sensor.de">support@movero-sensor.de</a></p>
+      </div>
+      <div class="links">
+        <b style="color:var(--ink)">Inaktivitätsmelder</b>
+        <a href="/#inaktivitaetsmelder">Was ist ein Inaktivitätsmelder?</a>
+        <a href="/#so">So funktioniert's</a>
+        <a href="/#vergleich">Vergleich mit dem Hausnotruf</a>
+        <a href="/#einsatz">Einsatzbereiche</a>
+        <a href="/#faq">Häufige Fragen</a>
+        <a href="/ratgeber/">Ratgeber</a>
+        <a href="/hinter-den-kulissen/">Hinter den Kulissen</a>
+        <a href="/maker/">Für Maker</a>
+      </div>
+      <div class="links">
+        <b style="color:var(--ink)">movero-sensor</b>
+        <a href="/#pflegedienste">Für Pflegedienste</a>
+        <a href="https://play.google.com/store/apps/details?id=de.yaico.movero">Android-App bei Google Play</a>
+        <a href="https://app.movero-sensor.de">Web-App</a>
+      </div>
+      <div class="links">
+        <b style="color:var(--ink)">Rechtliches</b>
+        <a href="https://app.movero-sensor.de/datenschutz">Datenschutzerklärung</a>
+        <a href="#" onclick="mvResetConsent(); return false;">Cookie-Einstellungen</a>
+        <a href="https://app.movero-sensor.de/konto-loeschen">Konto &amp; Daten löschen</a>
+      </div>
+    </div>
+    <div class="fine">© 2026 yaico GmbH · movero™ · Alle Rechte vorbehalten.<br />Made with ❤️ in Hürth/Cologne</div>
+  </div>
+</footer>
+
+<div id="mv-consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:620px;margin:0 auto;
+     background:#fff;border:1px solid #e8e0d4;border-radius:16px;padding:18px 20px;box-shadow:0 20px 50px -20px rgba(90,60,30,.45);font-size:15px;line-height:1.5">
+  Wir möchten messen, ob unsere Anzeigen bei Google, Facebook und Instagram zu Anfragen führen. Dafür setzen Google und Meta Cookies – nur mit Ihrer Einwilligung.
+  <a href="https://app.movero-sensor.de/datenschutz" style="text-decoration:underline">Datenschutz</a>
+  <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+    <button type="button" data-c="granted" style="font:inherit;font-weight:600;padding:9px 18px;border-radius:12px;border:2px solid #2f855a;background:#2f855a;color:#fff;cursor:pointer">Einverstanden</button>
+    <button type="button" data-c="denied" style="font:inherit;font-weight:600;padding:9px 18px;border-radius:12px;border:2px solid #e8e0d4;background:#fff;color:#2d2a26;cursor:pointer">Ablehnen</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById("mv-consent");
+    if (window.MV_BANNER_OFF) { box.remove(); return; }
+    if (mvConsent) return;
+    box.hidden = false;
+    box.addEventListener("click", function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute("data-c");
+      if (!v) return;
+      try { localStorage.setItem("mv-consent", v); } catch (err) {}
+      gtag("consent", "update", { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+      window.dispatchEvent(new CustomEvent("mv-consent", { detail: v }));
+      box.hidden = true;
+    });
+  })();
+</script>
+
+<script>
+  // Einwilligung widerrufen/aendern (Link "Cookie-Einstellungen" im Footer):
+  // gespeicherte Wahl und vorhandene Google-/Meta-Cookies entfernen, Banner neu zeigen.
+  function mvResetConsent() {
+    // Messtest: Banner ist aus, daher ist der Footer-Link ein echter Widerspruch
+    // ("denied") statt eines Zuruecksetzens - sonst waere er wirkungslos.
+    try {
+      if (window.MV_BANNER_OFF) { localStorage.setItem("mv-consent", "denied"); }
+      else { localStorage.removeItem("mv-consent"); }
+    } catch (e) {}
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (/^(_ga|_gid|_gcl|_fbp|_fbc)/.test(n)) {
+        ["", "; domain=.movero-sensor.de", "; domain=movero-sensor.de"].forEach(function (d) {
+          document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+        });
+      }
+    });
+    location.reload();
+  }
+</script>
+</body>
+</html>
