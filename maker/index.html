@@ -94,6 +94,7 @@
   .art figure img { display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--line); }
   .art figcaption { font-size:15px; line-height:1.5; color:var(--muted); margin-top:10px; }
   .art .mittel { max-width:420px; margin-left:auto; margin-right:auto; }
+  .art .breit { max-width:600px; }
   .art code { font:15px/1.5 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace; background:var(--bg2); border-radius:6px; padding:2px 6px; overflow-wrap:anywhere; }
   .art pre { background:#2d2a26; color:#f4eee5; border-radius:16px; padding:18px 20px; margin:18px 0; overflow-x:auto; }
   .art pre code { background:none; padding:0; color:inherit; font-size:14.5px; overflow-wrap:normal; }
@@ -178,6 +179,7 @@
 
 <h2>An die eigenen Daten kommen</h2>
 <p>Alle drei Wege nutzen dieselbe Anmeldung: ein persönliches Token. Du erzeugst es in der <a href="https://app.movero-sensor.de" rel="noopener">Web-App</a> oben rechts unter „API-Token“. Es wird genau einmal angezeigt, hat die Rechte deines Kontos und lässt sich jederzeit widerrufen.</p>
+<figure class="mittel breit"><img src="/maker/api-token.png" loading="lazy" width="682" height="522" alt="Dialog API-Token in der movero-Web-App: Endpoint, ein curl-Befehl zum Testen, die Schritte für Home Assistant, ein Link zur API-Referenz und ein Feld, um ein neues Token zu erstellen" /><figcaption>Der Dialog „API-Token“ in der Web-App. Dort erstellst und widerrufst du deine Tokens.</figcaption></figure>
 
 <h3>REST-API</h3>
 <p>Die Liste deiner Sensoren mit dem aktuellen Stand:</p>
