@@ -120,7 +120,7 @@
 <nav class="crumb" aria-label="Brotkrumen"><a href="/">Startseite</a></nav>
 <article>
 <h1>movero-sensor für Maker: Was drinsteckt und wie du an deine Daten kommst</h1>
-<p class="lead">movero-sensor ist ein Bewegungsmelder mit ESP32-S3 und eigenem Mobilfunkmodem. Hier steht, wie er aufgebaut ist, wo es bei der Entwicklung gehakt hat, wie du ihn per USB flashst und über welche Schnittstellen du deine Daten abholst.</p>
+<p class="lead">movero-sensor ist ein Bewegungsmelder mit ESP32-S3 und eigenem Mobilfunkmodem. Hier steht, wie er aufgebaut ist, wie du ihn per USB flashst und über welche Schnittstellen du deine Daten abholst.</p>
 <div class="von"><img src="/erfinder.jpg" width="56" height="56" alt="" /><span>Von <b>Christoph Außem</b>, Erfinder und Entwickler von movero-sensor<br />21. Dezember 2026</span></div>
 
 <div class="kurz"><b>Kurz gesagt</b>
@@ -150,17 +150,6 @@
 <p>Der Sensor zählt Bewegungen je Minute und legt sie in einen Ringpuffer mit 96 Plätzen. Etwa alle 20 Minuten bucht sich das Modem ein und schickt den ganzen Puffer per MQTT an den Server. Jede Meldung enthält also die letzten 96 Minuten. Geht eine Meldung verloren, füllt die nächste die Lücke.</p>
 <p>Zusätzlich stehen in der Meldung die einzelnen Auslösungen der letzten 40 Minuten mit Zeitpunkt und Dauer. Eine Meldung darf höchstens 3072 Bytes groß sein. Wird es eng, fallen die ältesten Einzelereignisse weg, der Minutenpuffer bleibt immer vollständig.</p>
 <p>Daraus folgt eine Einschränkung, die du kennen solltest: Eine Bewegung siehst du erst mit der nächsten Meldung, also bis zu rund 20 Minuten später. Der Sensor zeigt, ob in einer Wohnung der gewohnte Alltag stattfindet. Um bei Bewegung das Licht einzuschalten, ist er das falsche Gerät.</p>
-
-<h2>Wo es gehakt hat: Der Sender stört den Bewegungsmelder</h2>
-<p>Das hartnäckigste Problem waren Auslösungen, obwohl sich niemand bewegt hatte. Die Ursache war der eigene Funk: Wenn das Modem sendet, koppelt Hochfrequenz in den PIR-Sensor ein, und der meldet Bewegung.</p>
-<p>Gemessen habe ich das mit abgedecktem Sensor, sodass jede Auslösung ein Artefakt sein musste. Blieb das Modem dauerhaft eingebucht, kamen in 22 Minuten vier falsche Auslösungen durch. Ein eingebuchtes Modem funkt nämlich auch von sich aus, ohne dass die Firmware etwas davon mitbekommt.</p>
-<p>Die Lösung hat drei Teile:</p>
-<ol>
-<li>Zwischen zwei Meldungen ist das Modem ganz abgeschaltet (<code>AT+CFUN=0</code>). In einem Zyklus von 20,5 Minuten ist der Funk 20 Minuten aus. In der Messung kam damit in 46 Minuten keine falsche Auslösung mehr durch.</li>
-<li>Während das Modem sendet, verwirft die Firmware das Signal des Bewegungsmelders. Diese Fenster sind bekannt, weil die Firmware sie selbst auslöst.</li>
-<li>Der Server filtert noch einmal: Sehr kurze Auslösungen und einzelne Auslösungen ohne zweite in der Nähe zählen nicht.</li>
-</ol>
-<p>Dasselbe gilt für das WLAN des ESP32. Ein dauerhaft laufender Hotspot löste den Bewegungsmelder jede Minute aus. Der Hotspot für die Einrichtung ist deshalb nur für ein kurzes Zeitfenster an.</p>
 
 <h2>Firmware per USB aufspielen</h2>
 <p>Der USB-C-Anschluss führt direkt zum ESP32-S3. Du brauchst kein Programmiergerät und keinen Adapter, nur ein USB-Kabel, das auch Daten überträgt, und <a href="https://docs.espressif.com/projects/esptool/" rel="noopener">esptool</a>.</p>
