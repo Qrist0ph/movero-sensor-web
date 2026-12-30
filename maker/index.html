@@ -139,7 +139,7 @@
 <tbody>
 <tr><td>ESP32-S3-WROOM-1</td><td>Mikrocontroller. Läuft mit 80 statt 240 MHz, das spart Strom.</td></tr>
 <tr><td>SIM7080G</td><td>Mobilfunkmodem für NB-IoT, über UART mit AT-Befehlen angesteuert.</td></tr>
-<tr><td>IoT-SIM</td><td>Eingelegte SIM-Karte von 1NCE. Das Gerät braucht kein WLAN.</td></tr>
+<tr><td>IoT-SIM</td><td>Eingelegte SIM-Karte von 1NCE. Das Gerät kommt ohne WLAN aus.</td></tr>
 <tr><td>PIR-Sensor</td><td>Passiver Infrarot-Bewegungsmelder mit digitalem Ausgang.</td></tr>
 <tr><td>USB-C</td><td>Stromversorgung und Datenverbindung zum ESP32-S3.</td></tr>
 <tr><td>BOOT-Taste</td><td>Bringt den ESP32-S3 beim Einstecken in den Download-Modus.</td></tr>
@@ -150,7 +150,11 @@
 <h2>Wie die Daten laufen</h2>
 <p>Der Sensor zählt Bewegungen je Minute und legt sie in einen Ringpuffer mit 96 Plätzen. Etwa alle 20 Minuten bucht sich das Modem ein und schickt den ganzen Puffer per MQTT an den Server. Jede Meldung enthält also die letzten 96 Minuten. Geht eine Meldung verloren, füllt die nächste die Lücke.</p>
 <p>Zusätzlich stehen in der Meldung die einzelnen Auslösungen der letzten 40 Minuten mit Zeitpunkt und Dauer. Eine Meldung darf höchstens 3072 Bytes groß sein. Wird es eng, fallen die ältesten Einzelereignisse weg, der Minutenpuffer bleibt immer vollständig.</p>
-<p>Daraus folgt eine Einschränkung, die du kennen solltest: Eine Bewegung siehst du erst mit der nächsten Meldung, also bis zu rund 20 Minuten später. Der Sensor zeigt, ob in einer Wohnung der gewohnte Alltag stattfindet. Um bei Bewegung das Licht einzuschalten, ist er das falsche Gerät.</p>
+<p>Daraus folgt eine Einschränkung, die du kennen solltest: Eine Bewegung siehst du erst mit der nächsten Meldung, also bis zu rund 20 Minuten später, über WLAN rund 5 Minuten. Der Sensor zeigt, ob in einer Wohnung der gewohnte Alltag stattfindet. Um bei Bewegung das Licht einzuschalten, ist er das falsche Gerät.</p>
+
+<h3>WLAN als zweiter Weg</h3>
+<p>Mobilfunk bleibt der Hauptweg. Mit der aktuellen Firmware kann das Gerät zusätzlich über WLAN senden. Schlägt der Mobilfunk zweimal fehl, schickt es dieselbe Meldung über das gespeicherte WLAN, per MQTT mit TLS 1.2. Über WLAN sendet es alle 5 statt alle 20 Minuten. Alle drei Stunden versucht es den Mobilfunk erneut.</p>
+<p>Das WLAN richtest du am Gerät selbst ein. Findet es keinen Weg zum Server, öffnet es einen offenen Hotspot mit dem Namen <code>movero-</code> und den letzten vier Zeichen der Geräte-ID. Dort wählst du dein WLAN aus einer Liste und gibst das Passwort ein, das Gerät prüft die Zugangsdaten sofort. Der ESP32-S3 funkt nur im 2,4-GHz-Band.</p>
 
 <h2>Firmware per USB aufspielen</h2>
 <p>Der USB-C-Anschluss führt direkt zum ESP32-S3. Du brauchst kein Programmiergerät und keinen Adapter, nur ein USB-Kabel, das auch Daten überträgt, und <a href="https://docs.espressif.com/projects/esptool/" rel="noopener">esptool</a>.</p>
@@ -206,7 +210,7 @@
 <p>Die Integration liegt offen auf GitHub: <a href="https://github.com/Qrist0ph/movero-homeassistant" rel="noopener">Qrist0ph/movero-homeassistant</a>, MIT-Lizenz. Du fügst diese Adresse in HACS unter „Benutzerdefinierte Repositories“ als Integration hinzu und trägst bei der Einrichtung dein Token ein:</p>
 <pre><code>https://github.com/Qrist0ph/movero-homeassistant</code></pre>
 <p>Jeder Sensor erscheint als Gerät mit Bewegung, Alarm, Verbindung, letzter Aktivität und Status. Für Automationen ist der Alarm gedacht: Er schaltet ein, wenn die Bewegung länger ausbleibt als eingestellt.</p>
-<p>Die Integration fragt unseren Server ab, nicht das Gerät. Der Sensor hängt am Mobilfunk und ist nie in deinem Heimnetz. Bewegung kommt in Home Assistant deshalb mit derselben Verzögerung an wie in der App. Die Integration ist noch jung. Wenn etwas nicht funktioniert, freue ich mich über ein <a href="https://github.com/Qrist0ph/movero-homeassistant/issues" rel="noopener">Issue auf GitHub</a>.</p>
+<p>Die Integration fragt unseren Server ab, nicht das Gerät. Auch wenn der Sensor über dein WLAN sendet, bietet er im Heimnetz keine Schnittstelle an. Bewegung kommt in Home Assistant deshalb mit derselben Verzögerung an wie in der App. Die Integration ist noch jung. Wenn etwas nicht funktioniert, freue ich mich über ein <a href="https://github.com/Qrist0ph/movero-homeassistant/issues" rel="noopener">Issue auf GitHub</a>.</p>
 
 <h3>MCP-Server für KI-Assistenten</h3>
 <p>Unter <code>https://app.movero-sensor.de/mcp</code> läuft ein MCP-Server. Damit kann ein KI-Assistent wie Claude deine Sensoren abfragen, zum Beispiel: „War heute Morgen Bewegung in der Küche?“ In Claude Code richtest du ihn so ein:</p>
